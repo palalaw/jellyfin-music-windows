@@ -7,8 +7,11 @@
     <Nullable>enable</Nullable>
     <AssemblyName>JellyfinMusic</AssemblyName>
     <RootNamespace>JellyfinMusic</RootNamespace>
-    <Version>0.6.3-preview.1</Version>
+    <Version>0.7.0-preview.1</Version>
+    <ApplicationIcon>AppIcon.ico</ApplicationIcon>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
-  <ItemGroup><PackageReference Include="Jellyfin.Sdk" Version="2026.10.12" /></ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Jellyfin.Sdk" Version="2026.10.12" />
+  </ItemGroup>
 </Project>

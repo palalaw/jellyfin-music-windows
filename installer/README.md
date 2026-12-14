@@ -4,7 +4,7 @@ Setup-x64.exeを実行すると、現在のユーザーの `%LOCALAPPDATA%\Progr
 
 タスクバー表示はインストーラー版で初期オン。本体設定でオフにできます。表示オンでUI配置済みの場合は×で常駐し、曲名クリックで本体へ復帰します。完全終了は設定から行います。本体終了時には同梱エンジンを停止します。自動起動は登録しません。
 
-初版は実機確認済みtaskbar.dllのPDB GUID `23d06b07-e6aa-07e4-e886-6171fca13f62` / age 1が対象です。検証PCはWindows 11 26H1 build 28000.3365。OSの表示バージョンだけで互換と判断しません。未知の内部版ではタスクバー連携を開始せず、メイン画面は使用可能です。全Windows 11対応を意味しません。
+初版は実機確認済みtaskbar.dllのPDB GUID `23d06b07-e6aa-07e4-e886-6171fca13f62` / age 1が対象です。検証PCはWindows 11 26H1 build 28000.3365。開発中の0.7.0では build 28000.3782（`6220c54b-676c-64f6-a72f-b81cf20bed5d` / age 1）を追加しました。対応版は `main-window/TaskbarRuntime.cs` の一覧と `taskbar-symbol-cache.ini` の両方に登録します。OSの表示バージョンだけで互換と判断しません。未知の内部版ではタスクバー連携を開始せず、メイン画面は使用可能です。全Windows 11対応を意味しません。
 
 同梱WindhawkはExplorerのみを対象とし、UI・開発ツール・Microsoftのシンボル取得用DLLを含めません。既存の別Windhawkが起動している場合は干渉せず、アプリ内で競合を表示します。別Windhawkの設定やModを変更しません。
 

@@ -1,4 +1,4 @@
-# Jellyfin Music 0.6.3-preview.1（開発版）
+# Jellyfin Music 0.7.0-preview.1（開発版）
 
 Windows 11向けのメイン画面実装です。タスクバー内UIは別の試験用DLLと連携します。単体インストーラー版は必要な実行エンジンを同梱します。アプリ名は仮称です。
 
@@ -6,6 +6,8 @@ Windows 11向けのメイン画面実装です。タスクバー内UIは別の�
 
 - Jellyfinへログインし、アルバム・曲・ジャケットを取得。
 - アルバム一覧と、お気に入りアルバム一覧。アルバム詳細からお気に入りを追加・解除し、Jellyfinに反映。
+- アルバムの並び順を選択（名前順、アーティスト順、新しい年から、古い年から、追加が新しい順）。名前順はサーバーのソート名の順。
+- 最後に開いていたタブ（アルバム／お気に入り）、音楽ライブラリ、並び順を保存し、次回起動時に復元。再生キューと設定画面は復元しません。
 - アルバム名・アーティスト名でアルバムを検索。独立した「全曲」「アーティスト」画面はありません。
 - アルバム詳細の曲選択、キュー追加・削除、再生／一時停止、前／次、シーク、音量。
 - アルバムループと1曲ループを別ボタンで選択。片方をオンにするともう片方はオフ。同じボタンを再度押すとループをオフにします。
@@ -83,10 +85,23 @@ dotnet bin/Release/net10.0-windows/JellyfinMusic.dll --render album.png album
 - `PlaybackSession.cs`：UIや音声エンジンから独立したキュー・ループ状態。
 - `AudioPlayback.cs`：音声エンジンとの連携。
 - `MpvAudioEngine.cs` / `IAudioEngine.cs`：libmpvの制御と状態観測。
-- `MainWindow.xaml` / `MainWindow.xaml.cs`：画面と操作。
+- `MainWindow.xaml` / `MainWindow.xaml.cs`：画面、状態、起動・終了処理。
+- `MainWindow.*.cs`：画面の役割別の分割（Navigation、Library、Pages、Settings、Connection、Player、Artwork、Taskbar、Widgets、Preview）。
+- `AppIcon.ico`：実行ファイルとウィンドウのアイコン（このプロジェクト用に描いたオリジナル。配色は `Theme.xaml` の Accent / OnAccent）。
+- `Theme.xaml` / `Chrome.cs`：配色とコントロールの見た目。色は `Theme.xaml` だけで定義し、コードからは `Tone("Accent")` のようにキーで参照。
+- `PlayerIcons.cs`：独自に描いたベクターアイコン。
+- `AppInfo.cs`：クライアント名とバージョン。バージョンは `MainWindow.csproj` の `<Version>` から取得し、設定画面とJellyfinサーバーへの通知で共通に使用。
+- `MainWindow.Session.cs` / `PlayerPreferences.cs`：並び順と、タブ・ライブラリ・並び順の保存と復元（preferences.json）。
+- `Program.cs`：通常起動と多重起動の制御。`VerificationCommands.cs`：検証用のコマンドライン引数。
 - `SelfTest.cs` / `IntegrationTest.cs`：状態遷移・実サーバーの検証。
 
+インストーラーはこのフォルダー直下のファイルだけをソースとして同梱するため、ソースをサブフォルダーへ移す場合は `../installer/build.ps1` も変更してください。
+
+C#の整形はリポジトリ直下で `dotnet tool restore` の後、`dotnet csharpier format main-window` を実行します。
+
 .NET/WPFランタイムを同梱する配布物にはlicensesの著作権・許諾・第三者表示も含めます。アプリのライセンスは上位のLICENSEを参照してください。新エンジンのバイナリ配布資料はインストーラーに同梱します。Symfoniumの素材は使用していません。
+
+0.7.0の画面構成（上部のタブ、ジャケット中心の一覧、枠のない曲リスト、下部のプレイヤー）は [Finamp](https://github.com/finamp-app/finamp)（MPL-2.0）を参考にしました。参考にしたのは構成の考え方だけで、Finampのソースコード・アイコン・ロゴ・画像は使用していません。XAMLとアイコンはこのプロジェクトで作成したものです。
 
 ## 0.4.1：曲切り替えの修正
 

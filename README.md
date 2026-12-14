@@ -9,11 +9,13 @@ Windows 11向けのJellyfin音楽プレイヤーです。アプリ名は仮称�
 - [installer/](installer/README.md): 単体インストーラー、依存部品のビルド手順とライセンス表示
 - [検証記録](installer/VALIDATION.md)
 
-最新版: **0.6.3-preview.1**。アルバム・お気に入り・ライブラリ切り替え、キュー、個別のアルバム／1曲ループ、クリックシーク、再生中のカバー表示に対応しています。変換による再生へのフォールバックは行いません。
+開発中: **0.7.0-preview.1**（画面を再設計。配布済みの最新版は0.6.3-preview.1）。アルバム・お気に入り・ライブラリ切り替え、キュー、個別のアルバム／1曲ループ、クリックシーク、再生中のカバー表示に対応しています。変換による再生へのフォールバックは行いません。
 
 ## ビルド
 
 .NET 10 SDKで `main-window/MainWindow.csproj` をビルドします。配布物の再作成には [installer/README.md](installer/README.md) を参照してください。GitHub Actionsは `installer/native/` の固定ソースからネイティブ再生部品を生成します。
+
+タスクバー連携のDLLは `taskbar-integration/build.ps1` でビルドします。Windhawkのインストールは不要で、固定版のコンパイラーをスクリプトが取得します。
 
 タスクバー連携にはWindows内部実装を使用しています。確認済みのOSビルドと制約は検証記録を参照してください。
 
