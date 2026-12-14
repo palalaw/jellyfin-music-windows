@@ -1,0 +1,25 @@
+name: Taskbar integration build
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'taskbar-integration/**'
+      - '.github/workflows/taskbar-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  taskbar:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Build taskbar DLL with the pinned Windhawk toolchain
+        shell: pwsh
+        run: ./taskbar-integration/build.ps1 -Output "$PWD/taskbar-dll"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jellyfin-taskbar-dll
+          path: taskbar-dll
+          if-no-files-found: error
+          retention-days: 30

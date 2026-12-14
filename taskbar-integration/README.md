@@ -15,6 +15,8 @@
 
 Computer Useはタスクバー自体を操作対象として取得できなかったため、タスクバー上の見え方とボタン入力の結果はユーザーの実操作による確認。本体画面、Windhawk、ログ、コンパイルは開発側で確認した。
 
+2026-12-14追記: build 28000.3782でも同じDLL 0.3.1の挿入と表示を確認（Explorer PID維持、表示はユーザー確認）。重なり・ボタン操作・解除はこの版では未確認。詳細は `../installer/VALIDATION.md`。
+
 ## 解除時の不具合と修正
 
 旧試作は解除時にExplorerが2回異常終了した。ローカルのダンプで `0xc0000409`、fast-fail引数10、DLLアンロード後のuser32メッセージ処理経路を確認。タイマーの識別子とDLL内のTIMERPROCを保持する方式に問題があったと判断し、修正した。生ダンプは公開物に含めない。
@@ -26,12 +28,28 @@ Computer Useはタスクバー自体を操作対象として取得できなか�
 ## 手順（開発用）
 
 1. 本体を `dotnet publish -c Release -r win-x64 --self-contained true` でビルド。
-2. Windhawkでこの `taskbar-player.wh.cpp` をローカルModとしてコンパイルする。検証済みはWindhawk 1.7.3、x64。MIT由来部分の通知は `THIRD-PARTY-NOTICES.txt`。
-3. Modを有効にし、設定の `Show experimental taskbar UI` をオンにして保存する。
-4. 本体の設定から「タスクバー内UIを表示（試験版）」をオンにする。
-5. 本体の「完全終了」で本体を終了し、Modを無効化するとExplorerから連携を解除する。通常の操作にExplorer再起動は不要。
+2. `./build.ps1` でこの `taskbar-player.wh.cpp` をコンパイルする（下記「ビルド」）。MIT由来部分の通知は `THIRD-PARTY-NOTICES.txt`。
+3. 出力されたDLLをWindhawk 1.7.3（x64）のエンジンに読み込ませる。開発時はWindhawkでローカルModとして同じソースをコンパイルしてもよい。
+4. Modを有効にし、設定の `Show experimental taskbar UI` をオンにして保存する。
+5. 本体の設定から「タスクバー内UIを表示（試験版）」をオンにする。
+6. 本体の「完全終了」で本体を終了し、Modを無効化するとExplorerから連携を解除する。通常の操作にExplorer再起動は不要。
 
 インストーラー版では表示設定を保存する。UIが配置されたと確認できた場合に限り×で常駐する。連携が切れた場合、隠れていた本体は再表示する。前曲操作は本体と同じく、再生位置が3秒以上の場合はまず曲頭へ戻る。
+
+## ビルド
+
+Windhawkのインストールや画面操作は不要です。Windows x64、PowerShell、7-Zipが必要です。
+
+```powershell
+./build.ps1                    # ../work/taskbar/out/jellyfin-taskbar-<version>.dll
+./build.ps1 -Output C:\out
+```
+
+スクリプトはWindhawk 1.7.3公式のオフライン配布物を1回だけ取得し、固定したSHA-256と照合してから7-Zipで展開します。配布物のうち使用するのはclang++コンパイラー、ヘッダー、エンジンのインポートライブラリ（`windhawk.lib`）だけで、インストーラーは実行しません。コンパイル引数はWindhawk 1.7.3のエディターがModをビルドするときの引数と同じで、ModのID・版・追加リンクオプションはソース先頭のヘッダーから読み取ります。ビルドはExplorerに何も読み込みません。
+
+実行時の仕組みは従来どおりです。生成したDLLはWindhawkエンジンが読み込む形式のままで、インストーラーは引き続きWindhawkの実行ホスト・エンジンを同梱します。ビルドに使うWindhawkのヘッダーとインポートライブラリはGPLv3のため、DLLは本体と同じGPL-3.0-onlyで配布し、対応ソースとこのスクリプトをインストーラーに同梱します。
+
+スクリプトで生成したDLLがコンパイル・リンクできることは確認済みですが、そのDLLをExplorerへ読み込む実機確認は未実施です。
 
 ## IPC
 
